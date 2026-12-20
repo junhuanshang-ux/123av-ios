@@ -82,7 +82,8 @@ TEAM_ID=YOUR_TEAM_ID EXPORT_METHOD=development ./scripts/build_ipa.sh
 - 截图：`AVAssetImageGenerator` + `AVPlayerItemVideoOutput` 抓帧，保存到相册
 - 自动字幕：按番号从 SubtitleCat 搜索并下载 `.srt`，优先简体中文 → 繁体中文 → 中文 → 英文；支持 `FC2-PPV-xxxx` 用数字后缀回查；解析时间轴后叠加显示
 - 字幕控制：控件栏字幕按钮、键盘 `C` 开关字幕；未匹配时提示“未找到匹配字幕”
-- 音频会话：`.playback` + `.moviePlayback`，启动和播放前都会激活，静音键不影响播放声音
+- 音频会话：`.playback` + `.moviePlayback`，启动和播放前都会激活，静音键不影响播放声音；音量不跨启动持久化，新视频默认 100%
+- 稳定性：相关视频在当前详情页内切换，避免多个 AVPlayer 叠栈；8 秒卡顿看门狗自动重试，再次卡顿提供重试/内嵌播放；截图输出仅在截图时临时挂载
 - 可拖动进度：拖动前记录播放状态，松手 seek 后自动恢复播放和原倍速
 - 播放列表：剧集列表 + 相关视频列表，可直接切换
 - 手势：单击显隐控件、双击左右快退/快进 10 秒、双击中间播放/暂停、横向拖动进度、左侧上下亮度、右侧上下音量
@@ -106,11 +107,11 @@ TEAM_ID=YOUR_TEAM_ID EXPORT_METHOD=development ./scripts/build_ipa.sh
 
 - 仓库：`https://github.com/junhuanshang-ux/123av-ios`
 - 工作流：`Build unsigned IPA`（`macos-latest`）
-- 成功运行：`50609283801`
-- 产物：`build/123AV-unsigned.ipa`（811,325 bytes）
+- 成功运行：`50610384980`
+- 产物：`build/123AV-unsigned.ipa`（820,353 bytes）
 - Bundle ID：`com.skyfilm.av123`
 - 架构：`arm64`，Mach-O 64-bit，最低 iOS 16.0
-- SHA-256：`8dc7fb59f3942f3b30832035b685a45d13117d74ed833bfea3de3154394c80c8`
+- SHA-256：`9d221807db27236f8dd340309791f0a2f538a2a3b59f095f5f7b344eb24d592d`
 
 未签名 IPA 需要自签工具（AltStore、Sideloadly、TrollStore 等）安装到设备。
 
