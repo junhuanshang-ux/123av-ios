@@ -1,0 +1,28 @@
+name: 123AV
+options:
+  bundleIdPrefix: com.skyfilm
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+targets:
+  123AV:
+    type: application
+    platform: iOS
+    sources:
+      - path: 123AV
+        excludes:
+          - Info.plist
+          - "123AV.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.skyfilm.av123
+        PRODUCT_NAME: 123AV
+        INFOPLIST_FILE: 123AV/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: 123AV/123AV.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
